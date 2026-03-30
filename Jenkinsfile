@@ -48,7 +48,7 @@ pipeline{
 
         stage('Pushing image to repository'){
             steps{
-                sh 'docker push kavyashree:project1'
+                sh 'docker push kavyashree/project1'
             }
         }
     }
