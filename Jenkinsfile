@@ -26,13 +26,13 @@ pipeline{
         }
         stage('Build image'){
             steps{
-                sh 'docker build -t kavyashree/project1 .'
+                sh 'docker build -t kavyashree18/project1 .'
             }
 
         }
         stage('container details'){
             steps{
-                sh 'docker run -it -d --name c5 -p 9001:8080 kavyashree:project1'
+                sh 'docker run -it -d --name c5 -p 9001:8080 kavyashree18/project1'
             }
         }
 
