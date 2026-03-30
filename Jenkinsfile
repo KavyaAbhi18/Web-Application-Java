@@ -26,7 +26,7 @@ pipeline{
         }
         stage('Build image'){
             steps{
-                sh 'docker build -t kavyashree:project1 .'
+                sh 'docker build -t kavyashree/project1 .'
             }
 
         }
