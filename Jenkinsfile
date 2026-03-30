@@ -32,7 +32,10 @@ pipeline{
         }
         stage('container details'){
             steps{
-                sh 'docker run -it -d --name c5 -p 9001:8080 kavyashree18/project1'
+                sh '''
+		docker rm -f c5 || true                
+		docker run -it -d --name c5 -p 9001:8080 kavyashree18/project1
+                '''
             }
         }
 
@@ -48,7 +51,7 @@ pipeline{
 
         stage('Pushing image to repository'){
             steps{
-                sh 'docker push kavyashree/project1'
+                sh 'docker push kavyashree18/project1'
             }
         }
     }
