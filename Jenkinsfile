@@ -1,40 +1,42 @@
 pipeline{
     agent any
-    
-    tools{
+
+    tools {
         jdk 'java-11'
         maven 'maven'
+
     }
-    
+
     stages{
-        stage('Git-checkout'){
+        stage('Git-Checkout'){
             steps{
-                git branch: 'dev' , url: 'https://github.com/manjukolkar/web-application.git'
+                git branch : 'test', url: 'https://github.com/KavyaAbhi18/Web-Application-Java.git'
+
             }
         }
-        stage('Code Compile'){
+        stage('code compile'){
             steps{
                 sh 'mvn compile'
             }
         }
-        stage('Code Package'){
+        stage("code packing"){
             steps{
                 sh 'mvn clean install'
             }
         }
-        stage('Build and tag'){
+        stage('Build image'){
             steps{
-                sh 'docker build -t manjukolkar007/project-1 .'
+                sh 'docker build -t kavyashree:project1 .'
+            }
+
+        }
+        stage('container details'){
+            steps{
+                sh 'docker run -it -d --name c5 -p 9001:8080 kavyashree:project1'
             }
         }
-        stage('Containerisation'){
-            steps{
-                sh '''
-                docker run -it -d --name c8 -p 9008:8080 manjukolkar007/project-1
-                '''
-            }
-        }
-        stage('Login to Docker Hub') {
+
+         stage('Login to Docker Hub') {
                     steps {
                         script {
                             withCredentials([usernamePassword(credentialsId: 'docker-hub-credentials', usernameVariable: 'DOCKER_USERNAME', passwordVariable: 'DOCKER_PASSWORD')]) {
@@ -43,11 +45,11 @@ pipeline{
                         }
                     }
         }
-         stage('Pushing image to repository'){
+
+        stage('Pushing image to repository'){
             steps{
-                sh 'docker push manjukolkar007/project-1'
+                sh 'docker push kavyashree:project1'
             }
         }
-        
     }
 }
